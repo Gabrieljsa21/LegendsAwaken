@@ -149,6 +149,416 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.ToTable("Construcao");
                 });
 
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.BiomHeroPool", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("BiomeId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("DropWeight")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("EHeroPrincipal")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("HeroiId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Raridade")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("BiomeId");
+
+                    b.HasIndex("HeroiId");
+
+                    b.ToTable("BiomHeroPools");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("c1000000-0000-0000-0000-000000000001"),
+                            BiomeId = new Guid("b1000000-0000-0000-0000-000000000001"),
+                            DropWeight = 30,
+                            EHeroPrincipal = true,
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000004"),
+                            Raridade = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("c1000000-0000-0000-0000-000000000002"),
+                            BiomeId = new Guid("b1000000-0000-0000-0000-000000000001"),
+                            DropWeight = 70,
+                            EHeroPrincipal = false,
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000009"),
+                            Raridade = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("c1000000-0000-0000-0000-000000000003"),
+                            BiomeId = new Guid("b1000000-0000-0000-0000-000000000002"),
+                            DropWeight = 30,
+                            EHeroPrincipal = true,
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000006"),
+                            Raridade = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("c1000000-0000-0000-0000-000000000004"),
+                            BiomeId = new Guid("b1000000-0000-0000-0000-000000000002"),
+                            DropWeight = 70,
+                            EHeroPrincipal = false,
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000005"),
+                            Raridade = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("c1000000-0000-0000-0000-000000000005"),
+                            BiomeId = new Guid("b1000000-0000-0000-0000-000000000003"),
+                            DropWeight = 20,
+                            EHeroPrincipal = true,
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000001"),
+                            Raridade = 5
+                        },
+                        new
+                        {
+                            Id = new Guid("c1000000-0000-0000-0000-000000000006"),
+                            BiomeId = new Guid("b1000000-0000-0000-0000-000000000003"),
+                            DropWeight = 45,
+                            EHeroPrincipal = false,
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000007"),
+                            Raridade = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("c1000000-0000-0000-0000-000000000007"),
+                            BiomeId = new Guid("b1000000-0000-0000-0000-000000000003"),
+                            DropWeight = 35,
+                            EHeroPrincipal = false,
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000008"),
+                            Raridade = 4
+                        });
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.Bioma", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AndarFim")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("AndarInicio")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Descricao")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Tag")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Biomas");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("b1000000-0000-0000-0000-000000000001"),
+                            AndarFim = 10,
+                            AndarInicio = 1,
+                            Descricao = "Uma floresta antiga onde aventureiros escrevem suas primeiras histórias.",
+                            Nome = "Floresta de Aelindra",
+                            Tag = "Floresta"
+                        },
+                        new
+                        {
+                            Id = new Guid("b1000000-0000-0000-0000-000000000002"),
+                            AndarFim = 25,
+                            AndarInicio = 11,
+                            Descricao = "Ruínas de uma civilização esquecida, repletas de armadilhas e segredos.",
+                            Nome = "Ruínas de Valdrek",
+                            Tag = "Ruinas"
+                        },
+                        new
+                        {
+                            Id = new Guid("b1000000-0000-0000-0000-000000000003"),
+                            AndarFim = 50,
+                            AndarInicio = 26,
+                            Descricao = "O cume incandescente onde os guerreiros mais duros são forjados.",
+                            Nome = "Pico Vulcânico",
+                            Tag = "Vulcanico"
+                        });
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.Contrato", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("Arquetipo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("Ativo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ExpiraEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("HeroiId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Tipo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HeroiId");
+
+                    b.HasIndex("UsuarioId", "Tipo", "Ativo")
+                        .IsUnique()
+                        .HasFilter("\"Ativo\" = 1");
+
+                    b.ToTable("Contratos");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.FragmentoProgresso", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("Arquetipo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("AtualizadoEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("HeroiId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Quantidade")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TipoFragmento")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HeroiId");
+
+                    b.HasIndex("UsuarioId", "Arquetipo");
+
+                    b.HasIndex("UsuarioId", "HeroiId");
+
+                    b.ToTable("FragmentosProgresso");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.HeroiConfig", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Arquetipo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("RaridadeBase")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("Tag")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("HeroiConfigs");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000001"),
+                            Arquetipo = 0,
+                            Nome = "Aldric, o Sem-Corrente",
+                            RaridadeBase = 5
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000002"),
+                            Arquetipo = 2,
+                            Nome = "Yuzara, a Tecelã do Destino",
+                            RaridadeBase = 5
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000003"),
+                            Arquetipo = 12,
+                            Nome = "Thorvald, o Arquiteto das Eras",
+                            RaridadeBase = 5
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000004"),
+                            Arquetipo = 1,
+                            Nome = "Kaen",
+                            RaridadeBase = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000005"),
+                            Arquetipo = 3,
+                            Nome = "Nyra",
+                            RaridadeBase = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000006"),
+                            Arquetipo = 4,
+                            Nome = "Seraph",
+                            RaridadeBase = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000007"),
+                            Arquetipo = 15,
+                            Nome = "Mira",
+                            RaridadeBase = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000008"),
+                            Arquetipo = 10,
+                            Nome = "Grom",
+                            RaridadeBase = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("a1000000-0000-0000-0000-000000000009"),
+                            Arquetipo = 11,
+                            Nome = "Hana",
+                            RaridadeBase = 4
+                        });
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.HeroiDesbloqueado", b =>
+                {
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("HeroiId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("DesbloqueadoEm")
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("UsuarioId", "HeroiId");
+
+                    b.HasIndex("HeroiId");
+
+                    b.ToTable("HeroisDesbloqueados");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.HeroiUnlockConfig", b =>
+                {
+                    b.Property<Guid>("HeroiId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("AndarMarco")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("CondicaoDescricao")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int?>("QuantidadeFragmentos")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("TipoUnlock")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("HeroiId");
+
+                    b.ToTable("HeroiUnlockConfigs");
+
+                    b.HasData(
+                        new
+                        {
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000001"),
+                            AndarMarco = 30,
+                            TipoUnlock = 2
+                        },
+                        new
+                        {
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000002"),
+                            AndarMarco = 60,
+                            TipoUnlock = 2
+                        },
+                        new
+                        {
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000003"),
+                            QuantidadeFragmentos = 60,
+                            TipoUnlock = 1
+                        },
+                        new
+                        {
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000004"),
+                            AndarMarco = 10,
+                            TipoUnlock = 2
+                        },
+                        new
+                        {
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000006"),
+                            QuantidadeFragmentos = 40,
+                            TipoUnlock = 1
+                        },
+                        new
+                        {
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000007"),
+                            QuantidadeFragmentos = 35,
+                            TipoUnlock = 1
+                        },
+                        new
+                        {
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000008"),
+                            QuantidadeFragmentos = 30,
+                            TipoUnlock = 1
+                        },
+                        new
+                        {
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000005"),
+                            CondicaoDescricao = "Completar o andar 15 com a party completa sem nenhum herói ser derrotado",
+                            TipoUnlock = 3
+                        },
+                        new
+                        {
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000009"),
+                            CondicaoDescricao = "Ter pelo menos 3 heróis com Humor >= 80 na cidade ao mesmo tempo",
+                            TipoUnlock = 3
+                        });
+                });
+
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Habilidade", b =>
                 {
                     b.Property<string>("Id")
@@ -645,6 +1055,65 @@ namespace LegendsAwaken.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.BiomHeroPool", b =>
+                {
+                    b.HasOne("LegendsAwaken.Domain.Entities.Fragmento.Bioma", "Bioma")
+                        .WithMany("Pool")
+                        .HasForeignKey("BiomeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("LegendsAwaken.Domain.Entities.Fragmento.HeroiConfig", "Heroi")
+                        .WithMany()
+                        .HasForeignKey("HeroiId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Bioma");
+
+                    b.Navigation("Heroi");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.Contrato", b =>
+                {
+                    b.HasOne("LegendsAwaken.Domain.Entities.Fragmento.HeroiConfig", "Heroi")
+                        .WithMany()
+                        .HasForeignKey("HeroiId");
+
+                    b.Navigation("Heroi");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.FragmentoProgresso", b =>
+                {
+                    b.HasOne("LegendsAwaken.Domain.Entities.Fragmento.HeroiConfig", "Heroi")
+                        .WithMany()
+                        .HasForeignKey("HeroiId");
+
+                    b.Navigation("Heroi");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.HeroiDesbloqueado", b =>
+                {
+                    b.HasOne("LegendsAwaken.Domain.Entities.Fragmento.HeroiConfig", "Heroi")
+                        .WithMany()
+                        .HasForeignKey("HeroiId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Heroi");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.HeroiUnlockConfig", b =>
+                {
+                    b.HasOne("LegendsAwaken.Domain.Entities.Fragmento.HeroiConfig", "Heroi")
+                        .WithMany()
+                        .HasForeignKey("HeroiId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Heroi");
+                });
+
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.HabilidadeBonusAtributos", b =>
                 {
                     b.HasOne("LegendsAwaken.Domain.Entities.Habilidade", "Habilidade")
@@ -917,6 +1386,11 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Navigation("Construcoes");
 
                     b.Navigation("Trabalhadores");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Fragmento.Bioma", b =>
+                {
+                    b.Navigation("Pool");
                 });
 
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Habilidade", b =>
