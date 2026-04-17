@@ -84,58 +84,6 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.ToTable("HeroisVinculos");
                 });
 
-            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Banner.BannerHistorico", b =>
-                {
-                    b.Property<Guid>("Id")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("TEXT");
-
-                    b.Property<string>("BannerId")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime>("DataUltimoReset")
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("QuantidadeInvocacoes")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<ulong>("UsuarioId")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("Id");
-
-                    b.HasIndex("UsuarioId");
-
-                    b.ToTable("BannerHistorico");
-                });
-
-            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Banner.BannerProgresso", b =>
-                {
-                    b.Property<ulong>("UsuarioId")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<string>("BannerId")
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("ChanceHumano")
-                        .HasColumnType("INTEGER");
-
-                    b.PrimitiveCollection<string>("OutrasChances")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<int>("ProximoIndexCrescente")
-                        .HasColumnType("INTEGER");
-
-                    b.Property<int>("QuantidadeRolls")
-                        .HasColumnType("INTEGER");
-
-                    b.HasKey("UsuarioId", "BannerId");
-
-                    b.ToTable("BannerProgressos");
-                });
-
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Cidade", b =>
                 {
                     b.Property<Guid>("Id")
@@ -654,24 +602,6 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Navigation("Heroi");
                 });
 
-            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Banner.BannerHistorico", b =>
-                {
-                    b.HasOne("LegendsAwaken.Domain.Entities.Usuario", null)
-                        .WithMany("HistoricoBanners")
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
-            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Banner.BannerProgresso", b =>
-                {
-                    b.HasOne("LegendsAwaken.Domain.Entities.Usuario", null)
-                        .WithMany("ProgressoPorBanner")
-                        .HasForeignKey("UsuarioId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-                });
-
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Cidade", b =>
                 {
                     b.OwnsOne("LegendsAwaken.Domain.Entities.Recursos", "Recursos", b1 =>
@@ -1020,13 +950,6 @@ namespace LegendsAwaken.Infrastructure.Migrations
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.TorreAndar", b =>
                 {
                     b.Navigation("Inimigos");
-                });
-
-            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Usuario", b =>
-                {
-                    b.Navigation("HistoricoBanners");
-
-                    b.Navigation("ProgressoPorBanner");
                 });
 #pragma warning restore 612, 618
         }
