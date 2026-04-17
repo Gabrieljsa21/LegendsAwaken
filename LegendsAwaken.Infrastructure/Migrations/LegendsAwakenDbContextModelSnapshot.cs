@@ -15,7 +15,7 @@ namespace LegendsAwaken.Infrastructure.Migrations
         protected override void BuildModel(ModelBuilder modelBuilder)
         {
 #pragma warning disable 612, 618
-            modelBuilder.HasAnnotation("ProductVersion", "9.0.7");
+            modelBuilder.HasAnnotation("ProductVersion", "10.0.5");
 
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Auxiliares.HeroiAfinidadeElemental", b =>
                 {
@@ -40,6 +40,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<Guid>("HeroiId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid?>("ItemId")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Origem")
@@ -158,6 +161,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Property<int>("Populacao")
                         .HasColumnType("INTEGER");
 
+                    b.Property<DateTime>("UltimaColeta")
+                        .HasColumnType("TEXT");
+
                     b.Property<ulong>("UsuarioId")
                         .HasColumnType("INTEGER");
 
@@ -172,7 +178,7 @@ namespace LegendsAwaken.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid?>("CidadeId")
+                    b.Property<Guid>("CidadeId")
                         .HasColumnType("TEXT");
 
                     b.Property<bool>("EstaAtiva")
@@ -184,6 +190,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Property<string>("Nome")
                         .IsRequired()
                         .HasColumnType("TEXT");
+
+                    b.Property<int>("TipoPredio")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
@@ -249,6 +258,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Property<string>("Antecedente")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Confianca")
+                        .HasColumnType("INTEGER");
+
                     b.Property<DateTime>("DataAlteracao")
                         .HasColumnType("TEXT");
 
@@ -267,11 +279,17 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Property<string>("Historia")
                         .HasColumnType("TEXT");
 
+                    b.Property<int>("Humor")
+                        .HasColumnType("INTEGER");
+
                     b.Property<string>("ImagemUrl")
                         .HasColumnType("TEXT");
 
                     b.Property<int>("Lealdade")
                         .HasColumnType("INTEGER");
+
+                    b.Property<string>("Lore")
+                        .HasColumnType("TEXT");
 
                     b.Property<int>("Nivel")
                         .HasColumnType("INTEGER");
@@ -367,6 +385,58 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.ToTable("Inimigo");
                 });
 
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Item", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<bool>("EstaEquipado")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid?>("HeroiEquipadoId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Nome")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<ulong>("ProprietarioId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Qualidade")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Slot")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Itens");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.ItemBonus", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Atributo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<Guid>("ItemId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Valor")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ItemId");
+
+                    b.ToTable("ItemBonus");
+                });
+
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Party", b =>
                 {
                     b.Property<Guid>("Id")
@@ -406,7 +476,7 @@ namespace LegendsAwaken.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("TEXT");
 
-                    b.Property<Guid?>("CidadeId")
+                    b.Property<Guid>("CidadeId")
                         .HasColumnType("TEXT");
 
                     b.Property<Guid>("HeroiId")
@@ -415,18 +485,39 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Property<DateTime>("InicioTrabalho")
                         .HasColumnType("TEXT");
 
-                    b.Property<string>("Profissao")
-                        .IsRequired()
-                        .HasColumnType("TEXT");
-
-                    b.Property<DateTime?>("TerminoTrabalho")
-                        .HasColumnType("TEXT");
+                    b.Property<int?>("ResourceNode")
+                        .HasColumnType("INTEGER");
 
                     b.HasKey("Id");
 
                     b.HasIndex("CidadeId");
 
                     b.ToTable("PersonagemTrabalhador");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.SlotOcupacao", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ConstrucaoId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("HeroiId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("PosicaoSlot")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("SlotTipo")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConstrucaoId");
+
+                    b.ToTable("SlotOcupacoes");
                 });
 
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.TorreAndar", b =>
@@ -591,6 +682,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                             b1.Property<int>("Comida")
                                 .HasColumnType("INTEGER");
 
+                            b1.Property<int>("Erva")
+                                .HasColumnType("INTEGER");
+
                             b1.Property<int>("Madeira")
                                 .HasColumnType("INTEGER");
 
@@ -616,7 +710,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                 {
                     b.HasOne("LegendsAwaken.Domain.Entities.Cidade", null)
                         .WithMany("Construcoes")
-                        .HasForeignKey("CidadeId");
+                        .HasForeignKey("CidadeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.HabilidadeBonusAtributos", b =>
@@ -637,14 +733,13 @@ namespace LegendsAwaken.Infrastructure.Migrations
                             b1.Property<Guid>("HeroiId")
                                 .HasColumnType("TEXT");
 
-                            b1.PrimitiveCollection<string>("Acessorios")
-                                .IsRequired()
+                            b1.Property<Guid?>("AcessorioId")
                                 .HasColumnType("TEXT");
 
-                            b1.Property<string>("Arma")
+                            b1.Property<Guid?>("ArmaId")
                                 .HasColumnType("TEXT");
 
-                            b1.Property<string>("Armadura")
+                            b1.Property<Guid?>("ArmaduraId")
                                 .HasColumnType("TEXT");
 
                             b1.Property<int>("Id")
@@ -758,6 +853,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                                 .IsRequired()
                                 .HasColumnType("TEXT");
 
+                            b1.Property<DateTime?>("UltimoTreino")
+                                .HasColumnType("TEXT");
+
                             b1.HasKey("HeroiId");
 
                             b1.ToTable("Herois");
@@ -838,6 +936,15 @@ namespace LegendsAwaken.Infrastructure.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.ItemBonus", b =>
+                {
+                    b.HasOne("LegendsAwaken.Domain.Entities.Item", null)
+                        .WithMany("Bonus")
+                        .HasForeignKey("ItemId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.PartyHero", b =>
                 {
                     b.HasOne("LegendsAwaken.Domain.Entities.Heroi", "Heroi")
@@ -861,7 +968,18 @@ namespace LegendsAwaken.Infrastructure.Migrations
                 {
                     b.HasOne("LegendsAwaken.Domain.Entities.Cidade", null)
                         .WithMany("Trabalhadores")
-                        .HasForeignKey("CidadeId");
+                        .HasForeignKey("CidadeId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.SlotOcupacao", b =>
+                {
+                    b.HasOne("LegendsAwaken.Domain.Entities.Construcao", null)
+                        .WithMany()
+                        .HasForeignKey("ConstrucaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Cidade", b =>
@@ -887,6 +1005,11 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Navigation("Tags");
 
                     b.Navigation("VinculosHeroicos");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.Item", b =>
+                {
+                    b.Navigation("Bonus");
                 });
 
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Party", b =>
