@@ -241,6 +241,15 @@ namespace LegendsAwaken.Infrastructure.Migrations
                             EHeroPrincipal = false,
                             HeroiId = new Guid("a1000000-0000-0000-0000-000000000008"),
                             Raridade = 4
+                        },
+                        new
+                        {
+                            Id = new Guid("c1000000-0000-0000-0000-000000000008"),
+                            BiomeId = new Guid("b1000000-0000-0000-0000-000000000003"),
+                            DropWeight = 10,
+                            EHeroPrincipal = false,
+                            HeroiId = new Guid("a1000000-0000-0000-0000-000000000003"),
+                            Raridade = 5
                         });
                 });
 
@@ -367,9 +376,13 @@ namespace LegendsAwaken.Infrastructure.Migrations
 
                     b.HasIndex("HeroiId");
 
-                    b.HasIndex("UsuarioId", "Arquetipo");
+                    b.HasIndex("UsuarioId", "Arquetipo")
+                        .IsUnique()
+                        .HasFilter("\"Arquetipo\" IS NOT NULL");
 
-                    b.HasIndex("UsuarioId", "HeroiId");
+                    b.HasIndex("UsuarioId", "HeroiId")
+                        .IsUnique()
+                        .HasFilter("\"HeroiId\" IS NOT NULL");
 
                     b.ToTable("FragmentosProgresso");
                 });
