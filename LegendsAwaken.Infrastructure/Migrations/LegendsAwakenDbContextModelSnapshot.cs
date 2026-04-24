@@ -112,6 +112,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Property<DateTime>("UltimaColeta")
                         .HasColumnType("TEXT");
 
+                    b.Property<DateTime>("UltimoSustentoEm")
+                        .HasColumnType("TEXT");
+
                     b.Property<ulong>("UsuarioId")
                         .HasColumnType("INTEGER");
 
@@ -644,6 +647,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Property<bool>("EstaAtivo")
                         .HasColumnType("INTEGER");
 
+                    b.Property<int>("EstadoSustento")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int?>("Funcao")
                         .HasColumnType("INTEGER");
 
@@ -907,6 +913,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                         .HasColumnType("INTEGER");
 
                     b.Property<int>("Numero")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("NivelDificuldade")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("ObjetivoCumprido")
