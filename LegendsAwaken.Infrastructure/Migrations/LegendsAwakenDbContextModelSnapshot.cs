@@ -824,6 +824,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                         .IsRequired()
                         .HasColumnType("TEXT");
 
+                    b.Property<bool>("NomeModoManual")
+                        .HasColumnType("INTEGER");
+
                     b.Property<ulong>("UsuarioId")
                         .HasColumnType("INTEGER");
 
@@ -912,10 +915,10 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Property<int?>("DificuldadeBoss")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("Numero")
+                    b.Property<int>("NivelDificuldade")
                         .HasColumnType("INTEGER");
 
-                    b.Property<int>("NivelDificuldade")
+                    b.Property<int>("Numero")
                         .HasColumnType("INTEGER");
 
                     b.Property<bool>("ObjetivoCumprido")
