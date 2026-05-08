@@ -1274,6 +1274,32 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.ToTable("HeroiHabilidades");
                 });
 
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.HeroiPericia", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("HeroiId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Pericia")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Rank")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("TemProficiencia")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("HeroiId", "Pericia")
+                        .IsUnique();
+
+                    b.ToTable("HeroisPericias");
+                });
+
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Inimigo", b =>
                 {
                     b.Property<Guid>("Id")
@@ -3250,7 +3276,13 @@ namespace LegendsAwaken.Infrastructure.Migrations
                             b1.Property<Guid>("HeroiId")
                                 .HasColumnType("TEXT");
 
-                            b1.Property<int>("Agilidade")
+                            b1.Property<int>("Carisma")
+                                .HasColumnType("INTEGER");
+
+                            b1.Property<int>("Constituicao")
+                                .HasColumnType("INTEGER");
+
+                            b1.Property<int>("Destreza")
                                 .HasColumnType("INTEGER");
 
                             b1.Property<int>("Forca")
@@ -3259,10 +3291,7 @@ namespace LegendsAwaken.Infrastructure.Migrations
                             b1.Property<int>("Inteligencia")
                                 .HasColumnType("INTEGER");
 
-                            b1.Property<int>("Percepcao")
-                                .HasColumnType("INTEGER");
-
-                            b1.Property<int>("Vitalidade")
+                            b1.Property<int>("Sabedoria")
                                 .HasColumnType("INTEGER");
 
                             b1.HasKey("HeroiId");
@@ -3278,7 +3307,13 @@ namespace LegendsAwaken.Infrastructure.Migrations
                             b1.Property<Guid>("HeroiId")
                                 .HasColumnType("TEXT");
 
-                            b1.Property<int>("Agilidade")
+                            b1.Property<int>("Carisma")
+                                .HasColumnType("INTEGER");
+
+                            b1.Property<int>("Constituicao")
+                                .HasColumnType("INTEGER");
+
+                            b1.Property<int>("Destreza")
                                 .HasColumnType("INTEGER");
 
                             b1.Property<int>("Forca")
@@ -3287,10 +3322,7 @@ namespace LegendsAwaken.Infrastructure.Migrations
                             b1.Property<int>("Inteligencia")
                                 .HasColumnType("INTEGER");
 
-                            b1.Property<int>("Percepcao")
-                                .HasColumnType("INTEGER");
-
-                            b1.Property<int>("Vitalidade")
+                            b1.Property<int>("Sabedoria")
                                 .HasColumnType("INTEGER");
 
                             b1.HasKey("HeroiId");
@@ -3386,6 +3418,17 @@ namespace LegendsAwaken.Infrastructure.Migrations
                         .IsRequired();
 
                     b.Navigation("Habilidade");
+
+                    b.Navigation("Heroi");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.HeroiPericia", b =>
+                {
+                    b.HasOne("LegendsAwaken.Domain.Entities.Heroi", "Heroi")
+                        .WithMany()
+                        .HasForeignKey("HeroiId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
 
                     b.Navigation("Heroi");
                 });
