@@ -3038,6 +3038,167 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.ToTable("Andares");
                 });
 
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.TorreEvento", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AndarOrigem")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("EventoKey")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("EventoSeed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("ExpiraEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ExploracaoId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("OpcaoKey")
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime?>("ProcessadoEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ProgressoNoCheckpoint")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Raridade")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("ResolvidoEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ResultadoJson")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("ResultadoSchemaVersion")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("SnapshotCombatStateJson")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Tier")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Tipo")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExploracaoId");
+
+                    b.ToTable("TorreEventos");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.TorreEventoLog", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("CriadoEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("ExploracaoId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("Texto")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TorreEventoLogs");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.TorreExploracao", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("AndarNumero")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int?>("BoosterAtivo")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CheckpointInterval")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("CheckpointsProcessados")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime?>("ConcluidoEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("ConsequenceTags")
+                        .HasColumnType("TEXT");
+
+                    b.Property<ulong>("DiscordUserId")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<string>("HeroisFeridosIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("HeroisIds")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<DateTime>("IniciadoEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<string>("LootFragmentosHeroiId")
+                        .IsRequired()
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("LootFragmentosQtd")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("LootOuro")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<double>("Progresso")
+                        .HasColumnType("REAL");
+
+                    b.Property<int>("Seed")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Status")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("UltimoCheckpoint")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<DateTime>("UltimoTickEm")
+                        .HasColumnType("TEXT");
+
+                    b.Property<Guid>("UsuarioId")
+                        .HasColumnType("TEXT");
+
+                    b.Property<int>("Version")
+                        .IsConcurrencyToken()
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("TorreExploracao");
+                });
+
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Usuario", b =>
                 {
                     b.Property<ulong>("Id")
@@ -3085,6 +3246,26 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.HasKey("Id");
 
                     b.ToTable("Usuarios");
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.UsuarioNotificacao", b =>
+                {
+                    b.Property<ulong>("UsuarioId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("INTEGER");
+
+                    b.Property<ulong?>("CanalPreferido")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<bool>("NotificacoesAtivas")
+                        .HasColumnType("INTEGER");
+
+                    b.Property<int>("Preferencia")
+                        .HasColumnType("INTEGER");
+
+                    b.HasKey("UsuarioId");
+
+                    b.ToTable("UsuariosNotificacao");
                 });
 
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Auxiliares.HeroiAfinidadeElemental", b =>
@@ -3488,6 +3669,17 @@ namespace LegendsAwaken.Infrastructure.Migrations
                         .HasForeignKey("ConstrucaoId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+                });
+
+            modelBuilder.Entity("LegendsAwaken.Domain.Entities.TorreEvento", b =>
+                {
+                    b.HasOne("LegendsAwaken.Domain.Entities.TorreExploracao", "Exploracao")
+                        .WithMany()
+                        .HasForeignKey("ExploracaoId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Exploracao");
                 });
 
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Cidade", b =>
