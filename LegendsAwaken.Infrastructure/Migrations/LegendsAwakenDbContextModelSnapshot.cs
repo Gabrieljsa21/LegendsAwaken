@@ -3136,6 +3136,9 @@ namespace LegendsAwaken.Infrastructure.Migrations
                     b.Property<int?>("BoosterAtivo")
                         .HasColumnType("INTEGER");
 
+                    b.Property<ulong>("ChannelId")
+                        .HasColumnType("INTEGER");
+
                     b.Property<int>("CheckpointInterval")
                         .HasColumnType("INTEGER");
 
@@ -3196,7 +3199,7 @@ namespace LegendsAwaken.Infrastructure.Migrations
 
                     b.HasKey("Id");
 
-                    b.ToTable("TorreExploracao");
+                    b.ToTable("TorreExploracoes");
                 });
 
             modelBuilder.Entity("LegendsAwaken.Domain.Entities.Usuario", b =>
